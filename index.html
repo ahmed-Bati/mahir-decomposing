@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mahir · Decomposing Whole Numbers</title><style>
+body{font:17px/1.55 system-ui;margin:0 auto;max-width:720px;padding:14px;background:#f2f7ff;color:#17213f}
+h1{color:#1b4fa8;font-size:1.5em}section,.q{background:#fff;border-radius:14px;padding:12px 14px;margin:12px 0;border:1px solid #cfe0fa}
+input,select{font:inherit;padding:8px;border:2px solid #b8cff5;border-radius:8px;width:100%;box-sizing:border-box;margin:4px 0}
+button{font:inherit;font-weight:700;background:#1b4fa8;color:#fff;border:0;border-radius:20px;padding:8px 20px}
+.ok{border-color:#19945a;background:#eefbf4}.no{border-color:#d43c55;background:#fff0f2}table{border-collapse:collapse;width:100%;font-size:.8em;text-align:center}td{border:1px solid #9bb8e8;padding:4px}</style></head><body>
+<h1>CM1 · Decomposing Whole Numbers<br><small>Décomposer un nombre entier</small></h1>
+<section><b>1. Warm-up (diagnostic)</b><br>Remember: 1 dizaine = 10 unités, 1 centaine = 100, 1 millier = 1 000.</section><div id="w"></div>
+<section><b>2. Value of a digit (la valeur des chiffres)</b><br>The value of a digit depends on its position. Example: <b>279 459</b>
+<table><tr><td colspan="3">Classe des milliers</td><td colspan="3">Classe des unités</td></tr><tr><td>C</td><td>D</td><td>U</td><td>C</td><td>D</td><td>U</td></tr><tr><td>2</td><td>7</td><td>9</td><td>4</td><td>5</td><td>9</td></tr></table>The first 9 is worth 9 000, the last 9 is worth 9.</section><div id="a"></div>
+<section><b>3. Unit decomposition (unités de numération)</b><br>34 625 = 3 dizaines de milliers + 4 milliers + 6 centaines + 2 dizaines + 5 unités<br>= 34 milliers 625 unités = 346 centaines 2 dizaines 5 unités</section><div id="b"></div>
+<section><b>4. Additive and multiplicative decomposition</b><br>Largest to smallest; skip the zeros.<br>405 090 = 400 000 + 5 000 + 90<br>50 407 = (5 × 10 000) + (4 × 100) + (7 × 1)</section><div id="c"></div>
+<h1>Homework (Devoir)</h1><div id="h"></div>
+<section>How do you feel?<select id="conf"><option>Very Confident</option><option>Mostly Okay</option><option>Need More Help</option></select><button id="send">Submit Homework</button><p id="msg"></p></section>
+<script>
+const URL_="https://script.google.com/macros/s/AKfycbwUf_lXfwRiv5aquLTtD3KVAjBoMBq0m_QshSI_6qFBEldqS3Mf--ne-mbMu4azQ1oL/exec",NAME="Mahir",start=Date.now();
+// [question, answer(s)]
+const P={w:[["58 304: thousands class | units class",["58","304"]],["In 419 672: centaines digit | dizaines de milliers digit",["6","1"]],["6 439 = 6 000 + ? + 30 + ?",["400","9"]],["3 085 = (3 × ?) + (8 × ?) + (5 × 1)",["1000","10"]],["7 000 + 200 + 9 = ?","7209"]],
+a:[["648 612: value of the first 6 | second 6",["600000","600"]],["305 490: value of 5 | value of 3",["5000","300000"]]],
+b:[["48 730 = ? milliers and 730 unités",["48"]],["48 730 = ? centaines and 3 dizaines","487"]],
+c:[["Additive: 639 451","600000+30000+9000+400+50+1"],["Additive: 702 008","700000+2000+8"],["Multiplicative: 294 560","(2×100000)+(9×10000)+(4×1000)+(5×100)+(6×10)"],["(9×100 000)+(4×1 000)+(3×10)+(6×1) = ?","904036"]]};
+const H={A:[["472 815: value of 7","70000"],["809 341: value of 8","800000"],["516 390: value of 3","300"],["294 064: value of 4","4000"],["636 260: value of each 6, left to right",["600000","6000","60"]]],
+B:[["75 418: dizaines de milliers | milliers | centaines | dizaines | unités",["7","5","4","1","8"]],["62 945 = ? milliers and 945 unités","62"],["62 945 = ? centaines and 45 unités","629"],["62 945 = 62 milliers, ? dizaines and 5 unités","94"],["48 milliers and 502 unités","48502"],["215 centaines and 7 unités","21507"]],
+C:[["Additive: 348 921","300000+40000+8000+900+20+1"],["Additive: 605 470","600000+5000+400+70"],["Additive: 900 083","900000+80+3"],["Additive: 47 009","40000+7000+9"],["Multiplicative: 519 634","(5×100000)+(1×10000)+(9×1000)+(6×100)+(3×10)+(4×1)"],["Multiplicative: 820 057","(8×100000)+(2×10000)+(5×10)+(7×1)"],["Multiplicative: 703 400","(7×100000)+(3×1000)+(4×100)"]],
+D:[["700 000+30 000+4 000+500+20+8","734528"],["400 000+8 000+60+3","408063"],["50+600 000+9+2 000","602059"],["(3×100 000)+(7×10 000)+(5×100)+(4×1)","370504"],["(8×1 000)+(6×100 000)+(2×10)","608020"],["Arcade: Maya has 4 tokens of 10 000, 12 of 1 000, 5 of 100, 9 of 1. Her score?","52509"],["Lucas has 52 490. Who is higher? (Maya / Lucas)","maya"],["In 184 200 there are 184 milliers (true / false)","true"],["500 000+40 000+300+2 = 54 302 (true / false)","false"],["325 centaines and 4 unités = 32 504 (true / false)","true"]]};
+const norm=s=>s.toLowerCase().replace(/[\s,()]/g,"").replace(/[x*]/g,"×");
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let log=get("mahir_log",{}),queue=get("mahir_q",[]),busy=false;
+async function post(d){try{const r=await fetch(URL_,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});return(await r.json()).status==="ok"}catch{return false}}
+async function flush(){if(busy)return false;busy=true;while(queue.length&&await post(queue[0])){queue.shift();put("mahir_q",queue)}busy=false;return!queue.length}
+function card(parent,label,[q,ans],check){const d=document.createElement("div"),list=[].concat(ans);d.className="q";d.innerHTML="<div></div>"+list.map(()=>'<input autocomplete="off">').join("");d.firstChild.textContent=label+". "+q;document.getElementById(parent).appendChild(d);
+const o={label,q,expected:list.join(" | "),val:()=>[...d.querySelectorAll("input")].map(i=>i.value.trim()).join(" | "),ok:()=>[...d.querySelectorAll("input")].every((i,n)=>norm(i.value)===norm(list[n]))};
+if(check){const b=document.createElement("button"),m=document.createElement("span");b.textContent="Check";d.append(b,m);b.onclick=()=>{if(!o.val().replace(/[| ]/g,""))return;const ok=o.ok(),p=log[label]||{attempts:0,firstTry:ok};log[label]={label,attempts:p.attempts+1,firstTry:p.firstTry,correct:ok,answer:o.val()};put("mahir_log",log);d.className="q "+(ok?"ok":"no");m.textContent=ok?" Bravo!":" Try again.";queue.push({type:"check",id:"m-"+Date.now(),time:Date.now(),studentName:NAME,label:"CM1 "+label,correct:ok,attempts:p.attempts+1,answer:o.val()});put("mahir_q",queue);flush()}}
+return o}
+const checks=[];for(const k in P)P[k].forEach((x,i)=>checks.push(card(k,{w:"Warm-up",a:"Value",b:"Units",c:"Decompose"}[k]+" "+(i+1),x,true)));
+const hw=[];for(const s in H)H[s].forEach(x=>hw.push({s,...card("h",s+(hw.length+1),x)}));
+let pending=null;
+document.getElementById("send").onclick=async e=>{const msg=document.getElementById("msg"),btn=e.target;
+if(!pending){const empty=hw.filter(q=>!q.val().replace(/[| ]/g,"")).length;if(empty&&btn.dataset.sure!="1"){btn.dataset.sure="1";msg.textContent=empty+" question(s) empty. Press again to submit anyway.";return}
+const res=hw.map((q,i)=>({id:i+1,s:q.s,promptText:q.q,studentAnswer:q.val(),expectedAnswer:q.expected,isCorrect:q.ok()})),score=res.filter(r=>r.isCorrect).length,pc=Math.round(score*100/res.length),sc=checks.map(c=>log[c.label]||{label:c.label,attempts:0,correct:false,firstTry:false,answer:"-"});
+pending={id:"mahir-"+Date.now(),submittedAt:Date.now(),studentName:NAME,studentClass:"CM1",totalScore:score,maxScore:res.length,percentage:pc,masteryStatus:pc>=80?"Mastered":pc>=50?"Developing":"Needs Support",wrongQuestions:res.filter(r=>!r.isCorrect).map(r=>r.id).join(", "),selfChecks:sc,selfSummary:sc.filter(c=>c.correct).length+"/"+sc.length+" correct, "+sc.filter(c=>c.firstTry).length+" on first try",results:res,confidence:document.getElementById("conf").value,timeSpentMin:Math.round((Date.now()-start)/60000)};
+for(const s in H){const r=res.filter(x=>x.s===s);pending["sec"+s]=r.filter(x=>x.isCorrect).length+"/"+r.length}}
+btn.disabled=true;msg.textContent="Sending...";flush();const ok=await post(pending);btn.disabled=ok;btn.textContent=ok?"Sent":"Send again";msg.textContent=ok?"Score "+pending.totalScore+"/"+pending.maxScore+". Sent to your teacher.":"NOT sent. Check the internet and press Send again."};
+addEventListener("online",flush);flush();
+</script></body></html>
